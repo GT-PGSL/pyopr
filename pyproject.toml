@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyopr"
+version = "0.1.0"
+description = "A Python port of the CReSIS Open Polar Radar (OPR) toolbox (MATLAB, commit cae962a)"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+# Minimum versions (decision 2026-11-12): NumPy 2.0 for MATLAB-like single precision; SciPy and h5py at the first
+# releases that import with NumPy 2.0 (SciPy 1.13, h5py 3.11); openpyxl 3.0.6 (3.0.5 and older use numpy.float).
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "h5py>=3.11",
+    "openpyxl>=3.0.6",
+    "tomli>=2.0; python_version < '3.11'",   # project files (pyopr run); tomllib from Python 3.11
+    "rich>=13.7",                              # the screen of pyopr run (MIT; decision 2026-12-02)
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+pyopr = "pyopr.run_cli:main"
+pyopr-run = "pyopr.cli:main"
+
+[tool.setuptools]
+packages = ["pyopr"]

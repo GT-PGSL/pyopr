@@ -1,0 +1,34 @@
+# pyopr project file: copy it into a work folder, edit it, then run
+#   pyopr run my_project.toml --check     (shows the plan; downloads and processes nothing)
+#   pyopr run my_project.toml             (downloads what is missing, then processes)
+
+# ---- What to process ----
+season      = "2018_Greenland_P3"      # season as CReSIS names it (YYYY_Place_Platform)
+steps       = ["qlook", "sar", "array"] # any of qlook, sar, array, analysis; always run in OPR's order
+
+# ---- Where ----
+work_folder = "/path/to/work"           # everything goes here, in OPR's folder layout
+raw_from    = "ssh:cresis-gw"           # download over your CReSIS gateway entry (see the user guide, Install)
+workers     = 4                        # tasks side by side; each uses 2 threads
+# sheet     = "b152491"                # optional: opr_params commit of the parameter sheet; default the newest
+
+[flights]                              # one line per segment (YYYYMMDD_NN) = [frames]
+20180422_01 = [2, 3]
+# 20180422_02 = []                     # empty list = the whole segment
+
+# ---- Optional: change the CReSIS parameter sheet's settings (OPR's param_override) ----
+[changes]
+# "array.method"   = "standardphase"   # phase-preserving product; also needs the next two lines
+# "array.line_rng" = 0
+# "array.dline"    = 1
+
+# ---- Optional extras ----
+[tools]
+confirm_downloads = false              # true: ask once before downloading raw data
+keep_connection   = false              # false: pyopr closes your gateway connection once its downloads are done
+verify            = "size"             # raw files already on disk that pyopr did not download: "size" check, or
+                                       # "full" checksums (slower; downloads are always checked by rsync)
+figures           = false              # echogram picture of each product (not yet available)
+search            = false              # find flights by area with xopr (not yet available)
+compare           = false              # compare with CReSIS's published product (not yet available)
+remove_raw        = false              # delete downloaded raw files once a segment is done (not yet available)

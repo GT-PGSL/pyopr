@@ -1,0 +1,10 @@
+{
+  "_note": "pyopr start-up profile (OPR's gRadar fields). Copy, edit, and point PYOPR_STARTUP to the copy.",
+  "param_path": "/path/to/opr_params",
+  "data_path": "/path/to/raw",
+  "support_path": "/path/to/opr_support",
+  "data_support_path": "/path/to/metadata",
+  "out_path": "/path/to/output",
+  "tmp_path": "/path/to/tmp",
+  "gis_path": "/path/to/GIS_data"
+}
