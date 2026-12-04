@@ -39,7 +39,7 @@ pyopr run my_project.toml --fetch-only  # download and stop; process later
 ```
 
 - **CReSIS access:** pyopr downloads raw data, records, frames and surface-layer files over CReSIS's SSH gateway. After its last download it closes that connection, unless `keep_connection = true` in `[tools]`. The SSH entry to add to `~/.ssh/config` is in the [user guide](docs/guide/Home.md).
-- **Files:** the parameter sheet from `opr_params` on GitLab; records, frames and the surface layer from CReSIS's servers; for each step only the raw files of the boards it reads. The plan is printed before any download, and the disk check stops before copying if the files and outputs will not fit. Downloaded files are checked by rsync's whole-file checksum, set read-only and listed in `raw/manifest.jsonl`; a rerun downloads nothing it already has.
+- **Files:** the parameter sheet from `opr_params` on GitLab; records, frames and the surface layer from CReSIS's servers. The plan is printed before any download, and the disk check stops before copying if the files and outputs will not fit. Downloaded files are checked by rsync's whole-file checksum, set read-only and listed in `raw/manifest.jsonl`; a rerun downloads nothing it already has.
 - **Output:** OPR's products in `out/rds/<season>/`, OPR's processing messages in `logs/`, and a run record in `runs/` that is itself a project file. At the end pyopr prints the `rsync` command that copies the products to another computer.
 - Pictures of the screen (`--check`, a run in progress, a finished run, a failure) are in `docs/screens/`.
 
