@@ -6,7 +6,7 @@ A Python port of the CReSIS [Open Polar Radar (OPR) toolbox](https://gitlab.com/
 
 ## Relation to OPR
 
-pyopr is a port, not a new processor: each function translates an OPR function and names its source (OPR file, function, line range, commit) in its docstring. Settings come from CReSIS's parameter sheets (`opr_params`), read the same way OPR reads them, and products are written in OPR's file format and folder layout (`out/rds/<season>/CSARP_<product>/<segment>/`), readable by OPR and by tools that read CReSIS's products. OPR's preprocessing, which creates the records and frames files, is not ported: pyopr uses CReSIS's records and frames files.
+pyopr is a port that translates each OPR MATLAB function to Python. It follows the settings come from CReSIS's parameter sheets (`opr_params`), read the same way OPR reads them, and products are written in OPR's file format and folder layout (`out/rds/<season>/CSARP_<product>/<segment>/`), readable by MATLAB OPR and by tools that read CReSIS's products. OPR's preprocessing, which creates the records and frames files, is in development. 
 
 ## Install
 
@@ -38,7 +38,7 @@ pyopr run my_project.toml               # download what is missing, then process
 pyopr run my_project.toml --fetch-only  # download and stop; process later
 ```
 
-- **CReSIS access:** pyopr downloads raw data, records, frames and surface-layer files over CReSIS's SSH gateway, through one shared SSH connection that you open yourself (one login per session). It never logs in, never stores credentials and never retries; with no open connection it stops and says so. After its last download it closes that connection, unless `keep_connection = true` in `[tools]`. The SSH entry to add to `~/.ssh/config` is in the [user guide](docs/guide/Home.md).
+- **CReSIS access:** pyopr downloads raw data, records, frames and surface-layer files over CReSIS's SSH gateway. After its last download it closes that connection, unless `keep_connection = true` in `[tools]`. The SSH entry to add to `~/.ssh/config` is in the [user guide](docs/guide/Home.md).
 - **Files:** the parameter sheet from `opr_params` on GitLab; records, frames and the surface layer from CReSIS's servers; for each step only the raw files of the boards it reads. The plan is printed before any download, and the disk check stops before copying if the files and outputs will not fit. Downloaded files are checked by rsync's whole-file checksum, set read-only and listed in `raw/manifest.jsonl`; a rerun downloads nothing it already has.
 - **Output:** OPR's products in `out/rds/<season>/`, OPR's processing messages in `logs/`, and a run record in `runs/` that is itself a project file. At the end pyopr prints the `rsync` command that copies the products to another computer.
 - Pictures of the screen (`--check`, a run in progress, a finished run, a failure) are in `docs/screens/`.
