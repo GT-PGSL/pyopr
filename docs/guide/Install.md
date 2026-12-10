@@ -8,8 +8,6 @@ Install pyopr once, on the computer that will do the processing. pyopr runs on L
 git clone https://github.com/GT-PGSL/pyopr.git ~/pyopr
 ```
 
-The repository is private while pyopr is tested, so GitHub asks you to sign in: use your GitHub user name and a personal access token as the password, or clone over SSH (`git clone git@github.com:GT-PGSL/pyopr.git ~/pyopr`) if your GitHub account has an SSH key.
-
 Later, `git -C ~/pyopr pull` brings in updates (then repeat step 3).
 
 ## 2. Make a Python environment
